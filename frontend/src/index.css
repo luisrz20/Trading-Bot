@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    background-color: #0a0b0d;
+    color: #e8eaf0;
+  }
+
+  body {
+    margin: 0;
+    font-family: "DM Sans", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Scrollbar personalizada */
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #111318;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #232a38;
+    border-radius: 2px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3d4558;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-bg-card border border-bg-border rounded-xl;
+  }
+
+  .card-header {
+    @apply px-5 py-4 border-b border-bg-border;
+  }
+
+  .badge-buy {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-mono font-medium
+           bg-accent-green-dim text-accent-green border border-accent-green/20;
+  }
+
+  .badge-sell {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-mono font-medium
+           bg-accent-red-dim text-accent-red border border-accent-red/20;
+  }
+
+  .badge-hold {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-mono font-medium
+           bg-bg-hover text-text-secondary border border-bg-border;
+  }
+
+  .stat-up   { @apply text-accent-green font-mono; }
+  .stat-down { @apply text-accent-red font-mono; }
+  .stat-flat { @apply text-text-secondary font-mono; }
+
+  .btn-primary {
+    @apply px-4 py-2 rounded-lg bg-accent-blue/10 text-accent-blue border border-accent-blue/30
+           hover:bg-accent-blue/20 transition-colors text-sm font-medium;
+  }
+
+  .btn-danger {
+    @apply px-4 py-2 rounded-lg bg-accent-red/10 text-accent-red border border-accent-red/30
+           hover:bg-accent-red/20 transition-colors text-sm font-medium;
+  }
+
+  .btn-success {
+    @apply px-4 py-2 rounded-lg bg-accent-green/10 text-accent-green border border-accent-green/30
+           hover:bg-accent-green/20 transition-colors text-sm font-medium;
+  }
+}
+
+/* Ticker tape animation */
+@keyframes ticker {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.ticker-track {
+  animation: ticker 30s linear infinite;
+}
+.ticker-track:hover {
+  animation-play-state: paused;
+}
